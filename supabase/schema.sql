@@ -152,6 +152,12 @@ grant execute on function public.create_book(text) to authenticated;
 grant execute on function public.join_book(text, text) to authenticated;
 grant execute on function public.is_member(uuid) to authenticated;
 
+-- Droits sur les tables : sans eux, "permission denied for table ..."
+-- (les règles RLS ci-dessous limitent ensuite chacun à son propre livre)
+grant select on table public.books to authenticated;
+grant select on table public.book_members to authenticated;
+grant select, insert, update on table public.entries to authenticated;
+
 
 -- ===== Sécurité (RLS) =====
 alter table public.books enable row level security;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
@@ -11,6 +11,17 @@ export default function OnboardingPage() {
   const [code, setCode] = useState("");
   const [createdCode, setCreatedCode] = useState("");
   const [error, setError] = useState("");
+
+  // Déjà un livre ? On y va directement.
+  useEffect(() => {
+    (async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) return;
+      setName((n) => n || String(user.user_metadata?.name ?? ""));
+      const { data } = await supabase.from("book_members").select("book_id").eq("user_id", user.id).limit(1).maybeSingle();
+      if (data) router.replace("/livre");
+    })();
+  }, [supabase, router]);
 
   async function createBook() {
     setError("");
@@ -37,7 +48,7 @@ export default function OnboardingPage() {
         {error && <p className="mt-4 rounded-xl bg-red-50 p-3 text-sm font-bold text-red-700">{error}</p>}
         {createdCode ? (
           <div className="mt-7 text-center">
-            <p className="font-bold text-[#8a5a2b]">Envoyez ce code à l'autre moitié de votre cœur</p>
+            <p className="font-bold text-[#8a5a2b]">Envoyez ce code à l’autre moitié de votre cœur</p>
             <div className="my-4 rounded-2xl border-2 border-dashed border-[#f2b33d] bg-[#fff8ec] py-5 text-3xl font-black tracking-widest">{createdCode}</div>
             <button className="btn btn-honey" onClick={() => navigator.clipboard.writeText(createdCode)}>Copier le code 📋</button>
             <button className="btn btn-primary ml-2" onClick={() => router.push("/livre")}>Ouvrir le livre</button>

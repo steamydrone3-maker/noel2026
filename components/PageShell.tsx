@@ -11,11 +11,9 @@ export function PageShell({
 }) {
   const background = svgToDataUrl(pageSvg(variant));
   return (
-    <main
-      className="min-h-screen px-3 py-4 md:px-8 md:py-8"
-      style={{ backgroundImage: `url("${background}")`, backgroundSize: "cover", backgroundPosition: "center" }}
-    >
-      <div className="mx-auto max-w-5xl rounded-[28px] bg-[#fffdf8]/95 px-4 py-6 shadow-2xl backdrop-blur-sm md:px-10 md:py-10">
+    <main className="relative isolate min-h-screen px-3 py-4 md:px-8 md:py-8">
+      <div aria-hidden className="fixed inset-0 -z-10 bg-cover bg-center" style={{ backgroundImage: `url("${background}")` }} />
+      <div className="mx-auto max-w-5xl rounded-[28px] bg-[#fffdf8]/95 px-4 py-6 shadow-2xl md:px-10 md:py-10">
         <header className="mb-6 text-center">
           <Link href="/livre" className="mb-4 inline-block text-sm font-black text-[#c8323c]">← Sommaire</Link>
           <h1 className="text-3xl md:text-5xl">{title}</h1>

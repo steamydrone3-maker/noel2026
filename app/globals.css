@@ -44,3 +44,17 @@ h1, h2, h3 { font-family: var(--font-playfair), Georgia, serif; }
   .snow { display:none; }
   * { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; }
 }
+
+/* Couverture */
+.cover { position:relative; container-type:inline-size; overflow:hidden; border-radius:28px; box-shadow:0 30px 80px rgba(74,46,22,.28); }
+.cover img { display:block; width:100%; height:auto; }
+.cover-title { position:absolute; left:5%; right:22%; top:10%; text-align:center; color:#f6ebd9; text-shadow:0 0 1.6cqw rgba(232,169,59,.75), 0 .3cqw .8cqw rgba(20,20,60,.8); }
+.cover-title strong { display:block; font-family:var(--font-playfair),Georgia,serif; font-style:italic; font-weight:700; font-size:10.6cqw; line-height:1.1; }
+.cover-title span { display:block; margin-top:1cqw; font-family:var(--font-caveat),cursive; font-size:4.9cqw; line-height:1.1; }
+
+button { cursor:pointer; }
+button:disabled { cursor:not-allowed; opacity:.6; }
+:focus-visible { outline:3px solid #c9821c; outline-offset:2px; }
+
+@keyframes reveal { from { opacity:0; transform:translateY(12px) scale(.98); } to { opacity:1; transform:none; } }
+.reveal { animation:reveal .6s ease both; }
